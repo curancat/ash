@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judy Designer Studio v.1.0</title>
+    <style>
+        :root {
+            --bg-color: #fce4ec;
+            --accent-color: #ad1457;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* O SISTEMA DE CAMADAS (Z-INDEX) */
+        #character-area {
+            position: relative;
+            width: 320px;
+            height: 480px;
+            background-color: #fff;
+            border: 3px solid #eee;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+
+        .layer img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* DEFINIÇÃO DE PROFUNDIDADE */
+        #hair-back-layer  { z-index: 1; } 
+        #body-base        { z-index: 2; } 
+        #bottom-layer     { z-index: 3; } 
+        #top-layer        { z-index: 4; } 
+        #hair-front-layer { z-index: 5; } 
+
+        /* CONTROLES */
+        .controls {
+            width: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .category {
+            background: #fff5f8;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .category label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--accent-color);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+            border: 1px solid var(--accent-color);
+            background: white;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .reset-btn {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>✨ Judy Designer Studio ✨</h1>
+
+    <div class="game-container">
+        <div id="character-area">
+            <div class="layer" id="hair-back-layer"></div>
+            
+            <div class="layer" id="body-base">
+                <img src="roupas/base.png" alt="Base">
+            </div>
+            
+            <div class="layer" id="bottom-layer"></div>
+            <div class="layer" id="top-layer"></div>
+            <div class="layer" id="hair-front-layer"></div>
+        </div>
+
+        <div class="controls">
+            
+            <div class="category">
+                <label>💇‍♀️ Cabelo</label>
+                <div class="btn-group">
+                    <button onclick="changeHair('franjacacheada.png', 'trascacheado.png')">Cacheado</button>
+                    <button onclick="changeHair('franjalisa.png', 'trasliso.png')">Liso</button>
+                    <button onclick="changeHair('franjaondulada.png', 'trasondulado.png')">Ondulado</button>
+                </div>
+            </div>
+
+            <div class="category">
+                <label>👚 Parte Superior</label>
+                <div class="btn-group">
+                    <button onclick="changeItem('top-layer', 'bjack.png')">Jaqueta</button>
+                    <button onclick="changeItem('top-layer', 'bsocial.png')">Social</button>
+                    <button onclick="changeItem('top-layer', 'roxa.png')">Blusa Roxa</button>
+                </div>
+            </div>
+
+            <div class="category">
+                <label>👖 Parte Inferior / Vestido</label>
+                <div class="btn-group">
+                    <button onclick="changeItem('bottom-layer', 'calça.png')">Calça Jeans</button>
+                    <button onclick="changeItem('bottom-layer', 'saia.png')">Saia</button>
+                    <button onclick="changeItem('bottom-layer', 'short.png')">Shorts</button>
+                    <button onclick="changeItem('bottom-layer', 'vestido.png')">Vestido</button>
+                </div>
+            </div>
+
+            <button class="reset-btn" onclick="resetGame()">Remover Roupas</button>
+        </div>
+    </div>
+
+    <script>
+        const folder = 'roupas/';
+
+        // Função para mudar roupas normais (camisas, calças)
+        function changeItem(layerId, imageName) {
+            const layer = document.getElementById(layerId);
+            layer.innerHTML = `<img src="${folder}${imageName}" alt="${imageName}">`;
+        }
+
+        // Função para mudar o cabelo (Franja + Trás)
+        function changeHair(frontImage, backImage) {
+            const frontLayer = document.getElementById('hair-front-layer');
+            const backLayer = document.getElementById('hair-back-layer');
+
+            frontLayer.innerHTML = `<img src="${folder}${frontImage}" alt="Franja">`;
+            backLayer.innerHTML = `<img src="${folder}${backImage}" alt="Cabelo Trás">`;
+        }
+
+        // Função para limpar o manequim
+        function resetGame() {
+            document.getElementById('hair-back-layer').innerHTML = '';
+            document.getElementById('bottom-layer').innerHTML = '';
+            document.getElementById('top-layer').innerHTML = '';
+            document.getElementById('hair-front-layer').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
